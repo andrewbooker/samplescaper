@@ -1,5 +1,9 @@
 #!/bin/bash
 set -e
+die() {
+    echo $1
+    exit
+}
 
 base="/home/$USER/Documents/samplescaper"
 device=$($base/singleunit/play.py | sed -nE 's/\s*([0-9]+) randomatones, ALSA.*/\1/p')
