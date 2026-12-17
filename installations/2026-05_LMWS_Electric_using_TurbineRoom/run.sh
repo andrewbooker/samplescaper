@@ -7,7 +7,7 @@ die() {
 }
 
 here=$(pwd)
-synths=(rust go pascal)
+synths=(rust ada go pascal)
 baseDir="/home/$USER/Documents/samplescaper"
 synthDir="$baseDir/synth/http"
 playDir="$baseDir/singleunit/cpp/player"
@@ -17,12 +17,12 @@ device=$(~/Documents/samplescaper/singleunit/play.py | sed -nE 's/\s*([0-9]+) ra
 
 basePort=9960
 synthPort=$basePort
-delay=5
+delay=8
 synthCmds=()
 for s in ${synths[@]}; do
     ((++synthPort))
     synthCmds+=("cd $synthDir/$s; echo '$s on $synthPort'; sleep $delay; ./run.sh $synthPort")
-    ((++delay))
+    ((delay+=2))
 done
 
 
