@@ -36,15 +36,6 @@ for ((i=1; i < ${#synths[@]}; ++i)); do
     tmuxCmds+=("select-pane -t 1 \; split-window -v -l '$pc%' \"${synthCmds[i]}\"\;")
 done
 
-converterPort=$((synthPort+1))
-captureLoc=/home/$USER/Music/pool/live
-mkdir -p $captureLoc
-converterCmd+="cd $baseDir/distributed/cpp; ./run.sh $converterPort $captureLoc"
-fetchCmd+="cd $here; watch -n10 './fetch.sh $captureLoc'"
-fileListCmd+="sleep 13; curl http://localhost:$basePort?add=$converterPort"
-#tmuxCmds+=("select-pane -t 1 \; split-window -v -l '30%' \"$converterCmd\"\;")
-#tmuxCmds+=("select-pane -t 2 \; split-window -v -l '50%' \"$fileListCmd\"\;")
-
 playSize=85
 
 cmdPlay="cd $playDir; ./player 8 $device $basePort 2>/dev/null"
