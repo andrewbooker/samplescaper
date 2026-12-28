@@ -33,18 +33,19 @@ class OnOffDir:
         self.stopReturn = stopReturn
         ports.newOutput(onOff)
         ports.newOutput(direction)
-        ports.newInput(stopOut)
-        ports.newInput(stopReturn)
+        self.interval = 2.0
         GPIO.output(self.onOff, 0)
         GPIO.output(self.direction, 0)
 
     def oneDirection(self, startDirection, stopPort):
         GPIO.output(self.direction, startDirection)
         GPIO.output(self.onOff, 1)
-        i = 0
-        while GPIO.input(stopPort) == 1 and i < 30
-            time.sleep(0.1)
-            i += 1
+        GPIO.output(self.direction, 1)
+        time.sleep(self.interval)
+        GPIO.output(self.direction, 0)
+        time.sleep(self.interval * 3)
+        GPIO.output(self.direction, 1)
+        time.sleep(self.interval)
         GPIO.output(self.onOff, 0)
         time.sleep(1.5 * random.random())
 

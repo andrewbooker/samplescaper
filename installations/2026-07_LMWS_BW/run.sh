@@ -60,7 +60,7 @@ done
 player="cd $base/singleunit/cpp; ./run_player.sh 5 $device $basePort 2>/dev/null"
 multiplexer="cd $base/singleunit/cpp/multiplexer; sleep 1; ./run.sh ${muxPorts[@]}"
 props="./propellors.py"
-auto="watch -n30 '$base/singleunit/auto_start_stop 10:03 15:57 1 2 3'"
+auto="watch -n30 '$base/singleunit/auto_start_stop 08:18 14:15 1 2 3'"
 
 tmuxCmds+=("send-keys -t 1 \"$player\" ENTER \;")
 tmuxCmds+=("send-keys -t 3 \"$multiplexer\" ENTER \;")
