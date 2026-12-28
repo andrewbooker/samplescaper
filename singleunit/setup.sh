@@ -1,8 +1,11 @@
 sudo apt update
-sudo apt install -y python3-pip
-sudo ln -fs /usr/bin/python3 /usr/bin/python
-sudo pip install sounddevice
-sudo pip install soundfile
+
+#sudo apt install -y python3-pip
+#sudo ln -fs /usr/bin/python3 /usr/bin/python
+#sudo pip install sounddevice
+#sudo pip install soundfile
+#sudo apt -y install python-rpi.gpio
+
 sudo apt install -y libsdl2-mixer-2.0-0 libsdl2-2.0-0 libportaudio2
 
 sudo apt -y install vim
@@ -20,7 +23,6 @@ sudo apt install -y alsa-base
 sudo apt install -y libcurl4-openssl-dev
 sudo apt install -y ffmpeg
 sudo apt install -y netcat-traditional
-sudo apt -y install python-rpi.gpio
 
-sudo mkdir /var/log/samplescaper
-sudo chown $USER /var/log/samplescaper
+#sudo mkdir /var/log/samplescaper
+#sudo chown $USER /var/log/samplescaper
